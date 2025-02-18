@@ -1,0 +1,10 @@
+dist
+node_modules
+old_src
+*.js
+*.ts
+*.tsx
+*.css
+*.jsx
+*.json
+.github/PULL_REQUEST_TEMPLATE.md
