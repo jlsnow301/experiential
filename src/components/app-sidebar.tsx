@@ -19,7 +19,7 @@ import { ModeToggle } from "./theme-toggle";
 export function AppSidebar() {
   const items = [
     { title: "Copilot", url: "/chat", icon: MessageCircle },
-    { title: "Company", url: "/intelligence", icon: SearchIcon },
+    { title: "Company", url: "/company", icon: SearchIcon },
     { title: "Industry", url: "/industry", icon: Factory },
   ];
 

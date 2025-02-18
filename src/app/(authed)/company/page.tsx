@@ -6,9 +6,7 @@ type SearchParams = {
   q: string;
 };
 
-export default async function IntelligencePage(
-  props: RouteParams<SearchParams>,
-) {
+export default async function CompanyPage(props: RouteParams<SearchParams>) {
   const { searchParams } = props;
   const currentCompany = (await searchParams)?.q?.toString() ?? "";
 

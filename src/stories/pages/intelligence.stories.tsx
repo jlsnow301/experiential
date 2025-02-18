@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import Page from "@/app/(authed)/intelligence/page";
+import Page from "@/app/(authed)/company/page";
 
 const meta: Meta<typeof Page> = {
   component: Page,
