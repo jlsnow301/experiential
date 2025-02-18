@@ -1,7 +1,7 @@
-import { getSP500Companies } from "@/app/(authed)/chat/getCompanies";
 import { ContextSelect } from "@/components/context-select";
+import { ChatInterface } from "@/features/chat/chat-interface";
+import { getSP500Companies } from "@/features/companies/getCompanies";
 import type { RouteParams } from "@/lib/params";
-import { ChatInterface } from "./chat-interface";
 
 type SearchParams = {
   /** company name */

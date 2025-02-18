@@ -9,12 +9,12 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import type { Message } from "@/features/chat/types";
 import { useMutation } from "@tanstack/react-query";
 import { type FormEvent, useState } from "react";
 import { z } from "zod";
 import { ChatMessage } from "./chat-message";
 import { postChat } from "./postChat";
-import type { Message } from "./types";
 
 type Props = {
   company: string;
