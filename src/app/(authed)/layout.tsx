@@ -6,7 +6,7 @@ export default function AuthedLayout(props: PropsWithChildren) {
   const { children } = props;
 
   return (
-    <SidebarProvider defaultOpen={true}>
+    <SidebarProvider defaultOpen>
       <AppSidebar />
       <SidebarInset>{children}</SidebarInset>
     </SidebarProvider>

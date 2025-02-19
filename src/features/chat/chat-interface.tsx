@@ -113,52 +113,50 @@ export function ChatInterface(props: Props) {
   }
 
   return (
-    <div className="flex h-full w-1/2 items-center justify-center">
-      <Card className="flex h-[800px] w-full flex-col">
-        <CardHeader className="border-b">
-          <CardTitle className="flex items-center justify-between">
-            <p>{company?.toUpperCase()}</p>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={handleClear}
-              disabled={!company || messages.length === 0}
-            >
-              Clear
-            </Button>
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="flex-1 space-y-4 overflow-y-auto p-4">
-          {fakeMessages.map((message) => (
-            <ChatMessage key={message.id} message={message} />
-          ))}
-          {isPending && (
-            <ChatMessage
-              message={{
-                role: "assistant",
-                content: "Thinking...",
-                timestamp: new Date(),
-                id: "-1",
-              }}
-            />
-          )}
-        </CardContent>
-        <CardFooter className="border-t p-4">
-          <form onSubmit={handleSubmit} className="flex w-full gap-2">
-            <Input
-              autoComplete="off"
-              className="flex-1"
-              disabled={!company}
-              name="message"
-              placeholder={company ? "Type a message..." : "Select a company"}
-              type="text"
-            />
-            <Button type="submit" disabled={!company}>
-              Send
-            </Button>
-          </form>
-        </CardFooter>
-      </Card>
-    </div>
+    <Card className="flex h-full w-1/2 flex-col">
+      <CardHeader className="border-b">
+        <CardTitle className="flex items-center justify-between">
+          <p>{company?.toUpperCase()}</p>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleClear}
+            disabled={!company || messages.length === 0}
+          >
+            Clear
+          </Button>
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="flex flex-1 flex-col space-y-2 overflow-y-auto p-4">
+        {fakeMessages.map((message) => (
+          <ChatMessage key={message.id} message={message} />
+        ))}
+        {isPending && (
+          <ChatMessage
+            message={{
+              role: "assistant",
+              content: "Thinking...",
+              timestamp: new Date(),
+              id: "-1",
+            }}
+          />
+        )}
+      </CardContent>
+      <CardFooter className="border-t p-4">
+        <form onSubmit={handleSubmit} className="flex w-full gap-2">
+          <Input
+            autoComplete="off"
+            className="flex-1"
+            disabled={!company}
+            name="message"
+            placeholder={company ? "Type a message..." : "Select a company"}
+            type="text"
+          />
+          <Button type="submit" disabled={!company}>
+            Send
+          </Button>
+        </form>
+      </CardFooter>
+    </Card>
   );
 }

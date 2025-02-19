@@ -13,14 +13,7 @@ import Link from "next/link";
 
 export default function LoginPage() {
   return (
-    <div className="mt-24 flex flex-col items-center gap-8">
-      <Image
-        src="/assets/experiential-white.webp"
-        alt="logo"
-        width={150}
-        height={150}
-        className="invert-[0.8] dark:invert-0"
-      />
+    <div className="flex flex-1 items-center justify-center gap-24">
       <Card>
         <CardHeader>
           <CardTitle className="text-2xl">Login</CardTitle>
@@ -63,6 +56,13 @@ export default function LoginPage() {
           </form>
         </CardContent>
       </Card>
+      <Image
+        src="/assets/experiential-white.webp"
+        alt="logo"
+        width={180}
+        height={180}
+        className="invert-[0.8] dark:invert-0"
+      />
     </div>
   );
 }
