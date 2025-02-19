@@ -25,18 +25,8 @@ type UniqueProps = {
   currentItem: string;
 };
 
-export function ContextPopover<TObj extends Record<string, unknown>>(
-  props: ContextSelectProps<TObj> & UniqueProps,
-) {
-  const {
-    currentKey,
-    displayKey,
-    items,
-    findBy,
-    label,
-    currentItem,
-    redirectPath,
-  } = props;
+export function ContextPopover(props: ContextSelectProps & UniqueProps) {
+  const { currentKey, displayKey, items, currentItem, redirectPath } = props;
 
   const [isOpen, setIsOpen] = useState(false);
 
@@ -48,7 +38,7 @@ export function ContextPopover<TObj extends Record<string, unknown>>(
           // biome-ignore lint/a11y/useSemanticElements: shut up biome
           role="combobox"
           className={cn(
-            "w-full justify-between",
+            "w-full justify-between hover:bg-white dark:hover:bg-black",
             !currentKey && "text-muted-foreground",
           )}
         >
@@ -64,18 +54,18 @@ export function ContextPopover<TObj extends Record<string, unknown>>(
             <CommandGroup>
               {items.map((item) => (
                 <CommandItem
-                  key={item[findBy] as string}
-                  value={item[findBy] as string}
+                  key={item.symbol}
+                  value={item.symbol}
                   onSelect={() => {
                     setIsOpen(false);
-                    redirect(`${redirectPath}?q=${item[findBy]}`);
+                    redirect(`${redirectPath}?q=${item.symbol}`);
                   }}
                 >
-                  {formatName(item[label], displayKey && item[findBy])}
+                  {formatName(item.name, displayKey && item.symbol)}
                   <Check
                     className={cn(
                       "ml-auto",
-                      item[findBy] === currentKey ? "opacity-100" : "opacity-0",
+                      item.symbol === currentKey ? "opacity-100" : "opacity-0",
                     )}
                   />
                 </CommandItem>

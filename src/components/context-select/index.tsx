@@ -28,9 +28,7 @@ import { formatName } from "./utils";
  * return (
  *  <ContextSelect
  *    currentKey={currentCompany}
- *    findBy="symbol"
  *    items={companies}
- *    label="name"
  *    redirectPath="/chat"
  *    title="company"
  *  />
@@ -39,32 +37,24 @@ import { formatName } from "./utils";
  * }
  * ```
  */
-export async function ContextSelect<TObj extends Record<string, unknown>>(
-  props: ContextSelectProps<TObj>,
-) {
-  const {
-    currentKey,
-    findBy,
-    items,
-    displayKey = false,
-    label,
-    redirectPath,
-    title,
-  } = props;
+export async function ContextSelect(props: ContextSelectProps) {
+  const { currentKey, items, displayKey = false, redirectPath, title } = props;
 
   let name = "Make a selection";
   if (currentKey) {
-    const exists = items.find((item) => item[findBy] === currentKey);
+    const exists = items.find((item) => item.symbol === currentKey);
     if (!exists) {
       redirect(redirectPath);
     }
 
-    name = formatName(exists[label], displayKey && exists[findBy]);
+    name = formatName(exists.name, displayKey && exists.symbol);
   }
 
   return (
     <div className="flex flex-col gap-2">
-      <span className="font-bold text-white">{capitalize(title)}</span>
+      <span className="font-bold text-gray-800 dark:text-gray-100">
+        {capitalize(title)}
+      </span>
 
       <ContextPopover {...props} currentItem={name} />
 

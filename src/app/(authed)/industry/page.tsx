@@ -1,3 +1,5 @@
+import { ContextSelect } from "@/components/context-select";
+import { Page } from "@/components/page-container";
 import type { RouteParams } from "@/lib/params";
 
 type SearchParams = {
@@ -5,17 +7,31 @@ type SearchParams = {
   q: string;
 };
 
+const industries = [
+  { name: "Technology", symbol: "tech" },
+  { name: "Healthcare", symbol: "health" },
+  { name: "Financial", symbol: "finance" },
+  { name: "Energy", symbol: "energy" },
+];
+
 export default async function IndustryPage(props: RouteParams<SearchParams>) {
   const { searchParams } = props;
-  const currentIndustry = (await searchParams)?.q?.toString() ?? "Technology";
+
+  const currentIndustry = (await searchParams)?.q?.toString() ?? "";
 
   return (
-    <div className="flex-1 overflow-y-auto p-4">
-      <header className="flex shrink-0 items-center justify-between">
-        <h1 className="font-bold text-2xl text-foreground">
-          {currentIndustry}
-        </h1>
-      </header>
-    </div>
+    <Page>
+      <Page.Header>
+        <Page.Title>Chat</Page.Title>
+        <ContextSelect
+          currentKey={currentIndustry}
+          displayKey
+          items={industries}
+          redirectPath="/industry"
+          title="industry"
+        />
+      </Page.Header>
+      <Page.Content>Test</Page.Content>
+    </Page>
   );
 }

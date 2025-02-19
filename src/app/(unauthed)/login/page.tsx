@@ -19,7 +19,7 @@ export default function LoginPage() {
         alt="logo"
         width={150}
         height={150}
-        className="invert-[0.8]"
+        className="invert-[0.8] dark:invert-0"
       />
       <Card>
         <CardHeader>

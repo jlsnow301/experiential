@@ -17,11 +17,12 @@ import { ChatMessage } from "./chat-message";
 import { postChat } from "./postChat";
 
 type Props = {
+  className?: string;
   company: string;
 };
 
 export function ChatInterface(props: Props) {
-  const { company } = props;
+  const { className, company } = props;
 
   const [sessionId, setSessionId] = useState<string | undefined>();
   const [messages, setMessages] = useState<Message[]>([]);
@@ -76,46 +77,53 @@ export function ChatInterface(props: Props) {
   }
 
   return (
-    <Card className="flex h-[calc(100vh-8rem)] w-full max-w-3xl flex-col">
-      <CardHeader className="flex flex-row items-center justify-between border-b">
-        <p className="text-muted-foreground">
-          Edgar{company && `: ${company.toUpperCase()}`}
-        </p>
-        <Button variant="ghost" size="sm" onClick={handleClear}>
-          Clear
-        </Button>
-      </CardHeader>
-      <CardContent className="flex-1 overflow-y-auto p-0">
-        <ScrollArea className="h-full p-4">
-          {messages.map((message, index) => (
-            <ChatMessage key={index} message={message} />
-          ))}
-          {isPending && (
-            <ChatMessage
-              message={{
-                role: "assistant",
-                content: "Thinking...",
-                timestamp: new Date(),
-              }}
-            />
-          )}
-        </ScrollArea>
-      </CardContent>
-      <CardFooter className="border-t p-4">
-        <form onSubmit={handleSubmit} className="flex w-full gap-2">
-          <Input
-            autoComplete="off"
-            className="flex-1"
-            disabled={!company}
-            name="message"
-            placeholder={company ? "Type a message..." : "Select a company"}
-            type="text"
-          />
-          <Button type="submit" disabled={!company}>
-            Send
+    <div className={className}>
+      <Card className="flex h-full w-full flex-col">
+        <CardHeader className="flex flex-row items-center justify-between border-b">
+          <p className="text-muted-foreground">
+            Edgar{company && `: ${company.toUpperCase()}`}
+          </p>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleClear}
+            disabled={!company || messages.length === 0}
+          >
+            Clear
           </Button>
-        </form>
-      </CardFooter>
-    </Card>
+        </CardHeader>
+        <CardContent className="flex flex-1 p-0">
+          <ScrollArea className="flex flex-1 gap-2">
+            {messages.map((message, index) => (
+              <ChatMessage key={index} message={message} />
+            ))}
+            {isPending && (
+              <ChatMessage
+                message={{
+                  role: "assistant",
+                  content: "Thinking...",
+                  timestamp: new Date(),
+                }}
+              />
+            )}
+          </ScrollArea>
+        </CardContent>
+        <CardFooter className="border-t p-4">
+          <form onSubmit={handleSubmit} className="flex w-full gap-2">
+            <Input
+              autoComplete="off"
+              className="flex-1"
+              disabled={!company}
+              name="message"
+              placeholder={company ? "Type a message..." : "Select a company"}
+              type="text"
+            />
+            <Button type="submit" disabled={!company}>
+              Send
+            </Button>
+          </form>
+        </CardFooter>
+      </Card>
+    </div>
   );
 }

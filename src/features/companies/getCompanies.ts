@@ -5,6 +5,35 @@ type Company = {
   symbol: string;
 };
 
+const dummyCompanies: Company[] = [
+  {
+    name: "Tesla",
+    symbol: "TSLA",
+  },
+  {
+    name: "Amazon",
+    symbol: "AMZN",
+  },
+  {
+    name: "Google",
+    symbol: "GOOG",
+  },
+  {
+    name: "Apple",
+    symbol: "AAPL",
+  },
+  {
+    name: "Microsoft",
+    symbol: "MSFT",
+  },
+];
+
+/** Dev only */
+export async function getDummyCompanies() {
+  return dummyCompanies;
+}
+
+/** This is the REAL function, it works, but there's no need for all this info in dev */
 export async function getSP500Companies() {
   try {
     const response = await fetch(

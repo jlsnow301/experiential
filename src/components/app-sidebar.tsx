@@ -16,13 +16,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { ModeToggle } from "./theme-toggle";
 
-export function AppSidebar() {
-  const items = [
-    { title: "Copilot", url: "/chat", icon: MessageCircle },
-    { title: "Company", url: "/company", icon: SearchIcon },
-    { title: "Industry", url: "/industry", icon: Factory },
-  ];
+const items = [
+  { title: "Copilot", url: "/chat", icon: MessageCircle },
+  { title: "Company", url: "/company", icon: SearchIcon },
+  { title: "Industry", url: "/industry", icon: Factory },
+];
 
+export function AppSidebar() {
   return (
     <Sidebar collapsible="none" className="h-screen">
       <SidebarHeader>

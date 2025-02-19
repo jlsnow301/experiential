@@ -8,9 +8,7 @@ export default function AuthedLayout(props: PropsWithChildren) {
   return (
     <SidebarProvider defaultOpen={true}>
       <AppSidebar />
-      <main className="flex max-h-svh w-full flex-col overflow-hidden bg-[url('/assets/DashboardImage.webp')] bg-center bg-cover">
-        {children}
-      </main>
+      <main className="flex flex-1 overflow-hidden bg-muted">{children}</main>
     </SidebarProvider>
   );
 }

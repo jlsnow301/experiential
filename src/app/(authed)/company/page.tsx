@@ -1,4 +1,7 @@
+import { ContextSelect } from "@/components/context-select";
+import { Page } from "@/components/page-container";
 import {} from "@/components/ui/card";
+import { getDummyCompanies } from "@/features/companies/getCompanies";
 import type { RouteParams } from "@/lib/params";
 
 type SearchParams = {
@@ -8,13 +11,23 @@ type SearchParams = {
 
 export default async function CompanyPage(props: RouteParams<SearchParams>) {
   const { searchParams } = props;
+
   const currentCompany = (await searchParams)?.q?.toString() ?? "";
+  const companies = await getDummyCompanies();
 
   return (
-    <div className="flex flex-1 flex-col gap-4 p-4">
-      <header className="flex shrink-0 items-center justify-between">
-        <h1 className="font-bold text-2xl text-white">Company Intelligence</h1>
-      </header>
-    </div>
+    <Page>
+      <Page.Header>
+        <Page.Title>Chat</Page.Title>
+        <ContextSelect
+          currentKey={currentCompany}
+          displayKey
+          items={companies}
+          redirectPath="/chat"
+          title="company"
+        />
+      </Page.Header>
+      <Page.Content>Test</Page.Content>
+    </Page>
   );
 }
