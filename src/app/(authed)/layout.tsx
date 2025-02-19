@@ -1,5 +1,5 @@
 import { AppSidebar } from "@/components/app-sidebar";
-import { SidebarProvider } from "@/components/ui/sidebar";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import type { PropsWithChildren } from "react";
 
 export default function AuthedLayout(props: PropsWithChildren) {
@@ -8,7 +8,7 @@ export default function AuthedLayout(props: PropsWithChildren) {
   return (
     <SidebarProvider defaultOpen={true}>
       <AppSidebar />
-      <main className="flex flex-1 overflow-hidden bg-muted">{children}</main>
+      <SidebarInset>{children}</SidebarInset>
     </SidebarProvider>
   );
 }

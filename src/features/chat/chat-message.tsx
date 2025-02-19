@@ -21,16 +21,14 @@ export function ChatMessage(props: Props) {
   return (
     <div
       className={cn(
-        "group relative mb-4 flex",
-        isAi ? "justify-start" : "justify-end",
+        "group relative flex",
+        isAi ? "justify-self-start" : "justify-self-end",
       )}
     >
       <div
         className={cn(
-          "relative max-w-[80%] rounded-lg px-4 py-2",
-          isAi
-            ? "bg-secondary text-secondary-foreground"
-            : "bg-primary text-primary-foreground",
+          "relative max-w-[80%] rounded-lg bg-muted px-4 py-2",
+          isAi ? "text-secondary-foreground" : "text-primary-foreground",
         )}
       >
         <p className="text-sm">{content}</p>

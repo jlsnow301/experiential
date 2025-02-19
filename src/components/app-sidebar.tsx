@@ -24,7 +24,7 @@ const items = [
 
 export function AppSidebar() {
   return (
-    <Sidebar collapsible="none" className="h-screen">
+    <Sidebar collapsible="none">
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>

@@ -6,6 +6,7 @@ import {
   CardContent,
   CardFooter,
   CardHeader,
+  CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -20,6 +21,29 @@ type Props = {
   className?: string;
   company: string;
 };
+
+const fakeMessages: Message[] = [
+  { role: "user", content: "Hello", timestamp: new Date() },
+  { role: "assistant", content: "Hey there!", timestamp: new Date() },
+  { role: "user", content: "Hello", timestamp: new Date() },
+  { role: "assistant", content: "Hey there!", timestamp: new Date() },
+  { role: "user", content: "Hello", timestamp: new Date() },
+  { role: "assistant", content: "Hey there!", timestamp: new Date() },
+  { role: "user", content: "Hello", timestamp: new Date() },
+  { role: "assistant", content: "Hey there!", timestamp: new Date() },
+  { role: "user", content: "Hello", timestamp: new Date() },
+  { role: "assistant", content: "Hey there!", timestamp: new Date() },
+  { role: "user", content: "Hello", timestamp: new Date() },
+  { role: "assistant", content: "Hey there!", timestamp: new Date() },
+  { role: "user", content: "Hello", timestamp: new Date() },
+  { role: "assistant", content: "Hey there!", timestamp: new Date() },
+  { role: "user", content: "Hello", timestamp: new Date() },
+  { role: "assistant", content: "Hey there!", timestamp: new Date() },
+  { role: "user", content: "Hello", timestamp: new Date() },
+  { role: "assistant", content: "Hey there!", timestamp: new Date() },
+  { role: "user", content: "Hello", timestamp: new Date() },
+  { role: "assistant", content: "Hey there!", timestamp: new Date() },
+];
 
 export function ChatInterface(props: Props) {
   const { className, company } = props;
@@ -77,12 +101,10 @@ export function ChatInterface(props: Props) {
   }
 
   return (
-    <div className={className}>
-      <Card className="flex h-full w-full flex-col">
-        <CardHeader className="flex flex-row items-center justify-between border-b">
-          <p className="text-muted-foreground">
-            Edgar{company && `: ${company.toUpperCase()}`}
-          </p>
+    <Card>
+      <CardHeader className="border-b">
+        <CardTitle className="flex items-center justify-between">
+          <p>{company?.toUpperCase()}</p>
           <Button
             variant="ghost"
             size="sm"
@@ -91,39 +113,39 @@ export function ChatInterface(props: Props) {
           >
             Clear
           </Button>
-        </CardHeader>
-        <CardContent className="flex flex-1 p-0">
-          <ScrollArea className="flex flex-1 gap-2">
-            {messages.map((message, index) => (
-              <ChatMessage key={index} message={message} />
-            ))}
-            {isPending && (
-              <ChatMessage
-                message={{
-                  role: "assistant",
-                  content: "Thinking...",
-                  timestamp: new Date(),
-                }}
-              />
-            )}
-          </ScrollArea>
-        </CardContent>
-        <CardFooter className="border-t p-4">
-          <form onSubmit={handleSubmit} className="flex w-full gap-2">
-            <Input
-              autoComplete="off"
-              className="flex-1"
-              disabled={!company}
-              name="message"
-              placeholder={company ? "Type a message..." : "Select a company"}
-              type="text"
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="flex-1 gap-4">
+        <ScrollArea className="h-full w-full p-4">
+          {fakeMessages.map((message, index) => (
+            <ChatMessage key={index} message={message} />
+          ))}
+          {isPending && (
+            <ChatMessage
+              message={{
+                role: "assistant",
+                content: "Thinking...",
+                timestamp: new Date(),
+              }}
             />
-            <Button type="submit" disabled={!company}>
-              Send
-            </Button>
-          </form>
-        </CardFooter>
-      </Card>
-    </div>
+          )}
+        </ScrollArea>
+      </CardContent>
+      <CardFooter className="border-t p-4">
+        <form onSubmit={handleSubmit} className="flex w-full gap-2">
+          <Input
+            autoComplete="off"
+            className="flex-1"
+            disabled={!company}
+            name="message"
+            placeholder={company ? "Type a message..." : "Select a company"}
+            type="text"
+          />
+          <Button type="submit" disabled={!company}>
+            Send
+          </Button>
+        </form>
+      </CardFooter>
+    </Card>
   );
 }

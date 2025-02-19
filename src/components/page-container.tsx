@@ -4,7 +4,11 @@ import type { PropsWithChildren } from "react";
 export function Page(props: PropsWithChildren) {
   const { children } = props;
 
-  return <div className="flex flex-1 flex-col gap-4 p-4">{children}</div>;
+  return (
+    <div className="flex flex-1 flex-col gap-4 overflow-hidden p-4">
+      {children}
+    </div>
+  );
 }
 
 function PageHeader(props: PropsWithChildren) {
@@ -14,14 +18,6 @@ function PageHeader(props: PropsWithChildren) {
 }
 
 Page.Header = PageHeader;
-
-function PageContent(props: PropsWithChildren) {
-  const { children } = props;
-
-  return <div className="flex-1">{children}</div>;
-}
-
-Page.Content = PageContent;
 
 function PageTitle(props: PropsWithChildren) {
   const { children } = props;
@@ -34,3 +30,11 @@ function PageTitle(props: PropsWithChildren) {
 }
 
 Page.Title = PageTitle;
+
+function PageContent(props: PropsWithChildren) {
+  const { children } = props;
+
+  return <div className="flex-1 overflow-hidden">{children}</div>;
+}
+
+Page.Content = PageContent;

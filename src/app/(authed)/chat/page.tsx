@@ -28,10 +28,7 @@ export default async function ChatPage(props: RouteParams<SearchParams>) {
         />
       </Page.Header>
       <Page.Content>
-        <ChatInterface
-          className="mx-auto h-full w-1/2"
-          company={currentCompany}
-        />
+        <ChatInterface company={currentCompany} />
       </Page.Content>
     </Page>
   );
