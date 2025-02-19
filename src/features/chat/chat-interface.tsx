@@ -9,7 +9,6 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import type { Message } from "@/features/chat/types";
 import { useMutation } from "@tanstack/react-query";
 import { type FormEvent, useState } from "react";
@@ -18,35 +17,34 @@ import { ChatMessage } from "./chat-message";
 import { postChat } from "./postChat";
 
 type Props = {
-  className?: string;
   company: string;
 };
 
 const fakeMessages: Message[] = [
-  { role: "user", content: "Hello", timestamp: new Date() },
-  { role: "assistant", content: "Hey there!", timestamp: new Date() },
-  { role: "user", content: "Hello", timestamp: new Date() },
-  { role: "assistant", content: "Hey there!", timestamp: new Date() },
-  { role: "user", content: "Hello", timestamp: new Date() },
-  { role: "assistant", content: "Hey there!", timestamp: new Date() },
-  { role: "user", content: "Hello", timestamp: new Date() },
-  { role: "assistant", content: "Hey there!", timestamp: new Date() },
-  { role: "user", content: "Hello", timestamp: new Date() },
-  { role: "assistant", content: "Hey there!", timestamp: new Date() },
-  { role: "user", content: "Hello", timestamp: new Date() },
-  { role: "assistant", content: "Hey there!", timestamp: new Date() },
-  { role: "user", content: "Hello", timestamp: new Date() },
-  { role: "assistant", content: "Hey there!", timestamp: new Date() },
-  { role: "user", content: "Hello", timestamp: new Date() },
-  { role: "assistant", content: "Hey there!", timestamp: new Date() },
-  { role: "user", content: "Hello", timestamp: new Date() },
-  { role: "assistant", content: "Hey there!", timestamp: new Date() },
-  { role: "user", content: "Hello", timestamp: new Date() },
-  { role: "assistant", content: "Hey there!", timestamp: new Date() },
+  { role: "user", content: "Hello", timestamp: new Date(), id: "1" },
+  { role: "assistant", content: "Hey there!", timestamp: new Date(), id: "2" },
+  { role: "user", content: "Hello", timestamp: new Date(), id: "3" },
+  { role: "assistant", content: "Hey there!", timestamp: new Date(), id: "4" },
+  { role: "user", content: "Hello", timestamp: new Date(), id: "5" },
+  { role: "assistant", content: "Hey there!", timestamp: new Date(), id: "6" },
+  { role: "user", content: "Hello", timestamp: new Date(), id: "7" },
+  { role: "assistant", content: "Hey there!", timestamp: new Date(), id: "8" },
+  { role: "user", content: "Hello", timestamp: new Date(), id: "9" },
+  { role: "assistant", content: "Hey there!", timestamp: new Date(), id: "10" },
+  { role: "user", content: "Hello", timestamp: new Date(), id: "11" },
+  { role: "assistant", content: "Hey there!", timestamp: new Date(), id: "12" },
+  { role: "user", content: "Hello", timestamp: new Date(), id: "13" },
+  { role: "assistant", content: "Hey there!", timestamp: new Date(), id: "14" },
+  { role: "user", content: "Hello", timestamp: new Date(), id: "15" },
+  { role: "assistant", content: "Hey there!", timestamp: new Date(), id: "16" },
+  { role: "user", content: "Hello", timestamp: new Date(), id: "17" },
+  { role: "assistant", content: "Hey there!", timestamp: new Date(), id: "18" },
+  { role: "user", content: "Hello", timestamp: new Date(), id: "19" },
+  { role: "assistant", content: "Hey there!", timestamp: new Date(), id: "20" },
 ];
 
 export function ChatInterface(props: Props) {
-  const { className, company } = props;
+  const { company } = props;
 
   const [sessionId, setSessionId] = useState<string | undefined>();
   const [messages, setMessages] = useState<Message[]>([]);
@@ -54,18 +52,32 @@ export function ChatInterface(props: Props) {
   const { mutate, isPending } = useMutation({
     mutationFn: postChat,
     onMutate: ({ query }) => {
+      const id = (messages.length + 1).toString();
+
       setMessages([
         ...messages,
-        { role: "user", content: query, timestamp: new Date() },
+        {
+          role: "user",
+          content: query,
+          timestamp: new Date(),
+          id,
+        },
       ]);
     },
     onSuccess: (data) => {
+      const id = (messages.length + 1).toString();
+
       if (sessionId !== data.sessionId) {
         setSessionId(data.sessionId);
       }
       setMessages([
         ...messages,
-        { role: "assistant", content: data.message, timestamp: new Date() },
+        {
+          role: "assistant",
+          content: data.message,
+          timestamp: new Date(),
+          id,
+        },
       ]);
     },
     onError: (error) => {
@@ -101,24 +113,24 @@ export function ChatInterface(props: Props) {
   }
 
   return (
-    <Card>
-      <CardHeader className="border-b">
-        <CardTitle className="flex items-center justify-between">
-          <p>{company?.toUpperCase()}</p>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={handleClear}
-            disabled={!company || messages.length === 0}
-          >
-            Clear
-          </Button>
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="flex-1 gap-4">
-        <ScrollArea className="h-full w-full p-4">
-          {fakeMessages.map((message, index) => (
-            <ChatMessage key={index} message={message} />
+    <div className="flex h-full w-1/2 items-center justify-center">
+      <Card className="flex h-[800px] w-full flex-col">
+        <CardHeader className="border-b">
+          <CardTitle className="flex items-center justify-between">
+            <p>{company?.toUpperCase()}</p>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleClear}
+              disabled={!company || messages.length === 0}
+            >
+              Clear
+            </Button>
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="flex-1 space-y-4 overflow-y-auto p-4">
+          {fakeMessages.map((message) => (
+            <ChatMessage key={message.id} message={message} />
           ))}
           {isPending && (
             <ChatMessage
@@ -126,26 +138,27 @@ export function ChatInterface(props: Props) {
                 role: "assistant",
                 content: "Thinking...",
                 timestamp: new Date(),
+                id: "-1",
               }}
             />
           )}
-        </ScrollArea>
-      </CardContent>
-      <CardFooter className="border-t p-4">
-        <form onSubmit={handleSubmit} className="flex w-full gap-2">
-          <Input
-            autoComplete="off"
-            className="flex-1"
-            disabled={!company}
-            name="message"
-            placeholder={company ? "Type a message..." : "Select a company"}
-            type="text"
-          />
-          <Button type="submit" disabled={!company}>
-            Send
-          </Button>
-        </form>
-      </CardFooter>
-    </Card>
+        </CardContent>
+        <CardFooter className="border-t p-4">
+          <form onSubmit={handleSubmit} className="flex w-full gap-2">
+            <Input
+              autoComplete="off"
+              className="flex-1"
+              disabled={!company}
+              name="message"
+              placeholder={company ? "Type a message..." : "Select a company"}
+              type="text"
+            />
+            <Button type="submit" disabled={!company}>
+              Send
+            </Button>
+          </form>
+        </CardFooter>
+      </Card>
+    </div>
   );
 }
