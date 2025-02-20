@@ -51,7 +51,7 @@ export async function ContextSelect(props: ContextSelectProps) {
   }
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex w-[300px] flex-col gap-2">
       <span className="font-bold text-gray-800 dark:text-gray-100">
         {capitalize(title)}
       </span>

@@ -12,12 +12,8 @@ export default function RootLayout(props: PropsWithChildren) {
 
   return (
     <html lang="en" suppressHydrationWarning>
-      <body>
-        <Providers>
-          <div className="flex h-dvh w-full overflow-hidden border-box">
-            {children}
-          </div>
-        </Providers>
+      <body className="flex h-dvh">
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

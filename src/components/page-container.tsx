@@ -27,7 +27,7 @@ Page.Scrollable = Scrollable;
 function PageHeader(props: PropsWithChildren) {
   const { children } = props;
 
-  return <div className="flex items-center justify-between">{children}</div>;
+  return <div className="flex justify-between">{children}</div>;
 }
 
 Page.Header = PageHeader;
@@ -36,7 +36,7 @@ function PageTitle(props: PropsWithChildren) {
   const { children } = props;
 
   return (
-    <h1 className="font-bold text-2xl text-gray-800 dark:text-gray-100">
+    <h1 className="flex-1 font-bold text-2xl text-gray-800 dark:text-gray-100">
       {children}
     </h1>
   );
