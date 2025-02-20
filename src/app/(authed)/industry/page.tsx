@@ -25,7 +25,6 @@ export default async function IndustryPage(props: RouteParams<SearchParams>) {
         <Page.Title>Chat</Page.Title>
         <ContextSelect
           currentKey={currentIndustry}
-          displayKey
           items={industries}
           redirectPath="/industry"
           title="industry"

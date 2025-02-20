@@ -11,16 +11,14 @@ import {
   SidebarRail,
   SidebarSeparator,
 } from "@/components/ui/sidebar";
-import { Factory, LogOutIcon, MessageCircle, SearchIcon } from "lucide-react";
+import { FactoryIcon, LogOutIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { ModeToggle } from "./theme-toggle";
+import { ModeToggle } from "../theme-toggle";
+import { MenuLink } from "./menu-link";
 
-const items = [
-  { title: "Copilot", url: "/chat", icon: MessageCircle },
-  { title: "Company", url: "/company", icon: SearchIcon },
-  { title: "Industry", url: "/industry", icon: Factory },
-];
+// These links share search params
+const sharing = ["chat", "company"];
 
 export function AppSidebar() {
   return (
@@ -48,16 +46,17 @@ export function AppSidebar() {
         <SidebarGroup>
           <SidebarGroupContent>
             <SidebarMenu>
-              {items.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild>
-                    <Link href={item.url}>
-                      <item.icon />
-                      <span>{item.title}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
+              {sharing.map((link) => (
+                <MenuLink key={link} pathname={link} />
               ))}
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <Link href="/industry">
+                    <FactoryIcon className="text-muted-foreground" />
+                    <span>Industry</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
