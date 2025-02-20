@@ -12,7 +12,7 @@ type SearchParams = {
 export default async function ChatPage(props: RouteParams<SearchParams>) {
   const { searchParams } = props;
 
-  const currentCompany = (await searchParams)?.q?.toString() ?? "";
+  const symbol = (await searchParams)?.q?.toString() ?? "";
   const companies = await getDummyCompanies();
 
   return (
@@ -20,7 +20,7 @@ export default async function ChatPage(props: RouteParams<SearchParams>) {
       <Page.Header>
         <Page.Title>Chat</Page.Title>
         <ContextSelect
-          currentKey={currentCompany}
+          currentKey={symbol}
           displayKey
           items={companies}
           redirectPath="/chat"
@@ -28,7 +28,7 @@ export default async function ChatPage(props: RouteParams<SearchParams>) {
         />
       </Page.Header>
       <Page.Content>
-        <ChatInterface company={currentCompany} />
+        <ChatInterface company={symbol} />
       </Page.Content>
     </Page>
   );

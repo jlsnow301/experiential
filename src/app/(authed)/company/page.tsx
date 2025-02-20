@@ -1,8 +1,11 @@
 import { ContextSelect } from "@/components/context-select";
 import { Page } from "@/components/page-container";
-import {} from "@/components/ui/card";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import CompanyDetails from "@/features/companies/company-details";
 import { getDummyCompanies } from "@/features/companies/getCompanies";
 import type { RouteParams } from "@/lib/params";
+import { InfoIcon } from "lucide-react";
 
 type SearchParams = {
   // q is used for company stock symbol
@@ -12,22 +15,42 @@ type SearchParams = {
 export default async function CompanyPage(props: RouteParams<SearchParams>) {
   const { searchParams } = props;
 
-  const currentCompany = (await searchParams)?.q?.toString() ?? "";
+  const symbol = (await searchParams)?.q?.toString() ?? "";
   const companies = await getDummyCompanies();
 
   return (
-    <Page>
-      <Page.Header>
-        <Page.Title>Chat</Page.Title>
-        <ContextSelect
-          currentKey={currentCompany}
-          displayKey
-          items={companies}
-          redirectPath="/chat"
-          title="company"
-        />
-      </Page.Header>
-      <Page.Content>Test</Page.Content>
-    </Page>
+    <ScrollArea className="h-full">
+      <Page>
+        <Page.Header>
+          <Page.Title>Company</Page.Title>
+          <ContextSelect
+            currentKey={symbol}
+            displayKey
+            items={companies}
+            redirectPath="/chat"
+            title="company"
+          />
+        </Page.Header>
+        <Page.Content className="w-7/8">
+          {!symbol ? <NoCompanySelected /> : <CompanyDetails symbol={symbol} />}
+        </Page.Content>
+      </Page>
+    </ScrollArea>
+  );
+}
+
+function NoCompanySelected() {
+  return (
+    <div className="flex h-[500px] w-full items-center justify-center">
+      <Alert className="w-1/3">
+        <AlertTitle className="flex items-center gap-2">
+          <InfoIcon className="h-4 w-4 text-muted-foreground" /> No company
+          selected
+        </AlertTitle>
+        <AlertDescription>
+          Make a selection from the dropdown above
+        </AlertDescription>
+      </Alert>
+    </div>
   );
 }

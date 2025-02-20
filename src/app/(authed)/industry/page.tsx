@@ -17,14 +17,14 @@ const industries = [
 export default async function IndustryPage(props: RouteParams<SearchParams>) {
   const { searchParams } = props;
 
-  const currentIndustry = (await searchParams)?.q?.toString() ?? "";
+  const selected = (await searchParams)?.q?.toString() ?? "";
 
   return (
     <Page>
       <Page.Header>
-        <Page.Title>Chat</Page.Title>
+        <Page.Title>Industry</Page.Title>
         <ContextSelect
-          currentKey={currentIndustry}
+          currentKey={selected}
           items={industries}
           redirectPath="/industry"
           title="industry"

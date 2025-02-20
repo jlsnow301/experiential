@@ -86,10 +86,10 @@ export function ChatInterface(props: Props) {
   }
 
   return (
-    <Card className="flex h-full w-1/2 flex-col">
+    <Card className="flex h-full w-full flex-col">
       <CardHeader className="border-b">
         <CardTitle className="flex items-center justify-between">
-          <p>{company?.toUpperCase()}</p>
+          <p>{company?.toUpperCase() || "Chat with AI"}</p>
           <Button
             variant="ghost"
             size="sm"

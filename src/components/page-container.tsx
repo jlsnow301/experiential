@@ -1,42 +1,47 @@
+import { cn } from "@/lib/utils";
 import type { PropsWithChildren } from "react";
-import { ScrollArea } from "./ui/scroll-area";
+
+type Props = Partial<{
+  className: string;
+}> &
+  PropsWithChildren;
 
 /** Just a wrapper to create uniform page styles */
-export function Page(props: PropsWithChildren) {
-  const { children } = props;
+export function Page(props: Props) {
+  const { children, className } = props;
 
   return (
-    <div className="flex flex-1 flex-col gap-4 overflow-hidden p-4">
+    <div
+      className={cn(
+        "flex flex-1 flex-col gap-4 overflow-hidden p-4",
+        className,
+      )}
+    >
       {children}
     </div>
   );
 }
 
-function Scrollable(props: PropsWithChildren) {
-  const { children } = props;
+function PageHeader(props: Props) {
+  const { children, className } = props;
 
   return (
-    <ScrollArea className="flex flex-1 flex-col gap-4 p-4">
-      {children}
-    </ScrollArea>
+    <div className={cn("flex justify-between", className)}>{children}</div>
   );
-}
-
-Page.Scrollable = Scrollable;
-
-function PageHeader(props: PropsWithChildren) {
-  const { children } = props;
-
-  return <div className="flex justify-between">{children}</div>;
 }
 
 Page.Header = PageHeader;
 
-function PageTitle(props: PropsWithChildren) {
-  const { children } = props;
+function PageTitle(props: Props) {
+  const { children, className } = props;
 
   return (
-    <h1 className="flex-1 font-bold text-2xl text-gray-800 dark:text-gray-100">
+    <h1
+      className={cn(
+        "flex-1 font-bold text-2xl text-secondary-foreground",
+        className,
+      )}
+    >
       {children}
     </h1>
   );
@@ -44,11 +49,13 @@ function PageTitle(props: PropsWithChildren) {
 
 Page.Title = PageTitle;
 
-function PageContent(props: PropsWithChildren) {
-  const { children } = props;
+function PageContent(props: Props) {
+  const { children, className } = props;
 
   return (
-    <div className="flex flex-1 justify-center overflow-hidden">{children}</div>
+    <div className="flex flex-1 justify-center overflow-hidden">
+      <div className={cn("flex w-1/2", className)}>{children}</div>
+    </div>
   );
 }
 
