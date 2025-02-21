@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/react";
-
 import { ContextSelect } from "@/components/context-select";
+import { SelectorSkeleton } from "@/components/context-select/skeleton";
+import type { Meta, StoryObj } from "@storybook/react";
 
 const meta: Meta<typeof ContextSelect> = {
   component: ContextSelect,
@@ -26,37 +26,14 @@ const dummyCompanies = [
 export const Default: Story = {
   name: "Default",
   render: () => (
-    <ContextSelect
-      currentKey=""
-      items={dummyCompanies}
-      findBy="symbol"
-      label="name"
-      redirectPath="/chat"
-      title="company"
-    />
-  ),
-};
-
-const industries = [
-  { name: "Technology" },
-  { name: "Healthcare" },
-  { name: "Financial Services" },
-  { name: "Retail and E-commerce" },
-  { name: "Energy and Utilities" },
-  { name: "Automotive" },
-  { name: "Telecommunications" },
-];
-
-export const SingleKey: Story = {
-  name: "Single Key",
-  render: () => (
-    <ContextSelect
-      currentKey=""
-      items={industries}
-      findBy="name"
-      label="name"
-      redirectPath="/industry"
-      title="industry"
-    />
+    <div className="flex flex-col space-y-8">
+      <ContextSelect
+        currentKey=""
+        items={dummyCompanies}
+        redirectPath="/chat"
+        title="company"
+      />
+      <SelectorSkeleton title="company" />
+    </div>
   ),
 };

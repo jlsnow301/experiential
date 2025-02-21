@@ -21,3 +21,9 @@ export type RouteParams<T> = Partial<{
   params: Promise<T>;
   searchParams: Promise<SearchParam<T>>;
 }>;
+
+/** Default Nextjs error props */
+export type ErrorProps = {
+  error: Error & { digest?: string };
+  reset: () => void;
+};

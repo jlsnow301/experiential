@@ -1,8 +1,9 @@
-import { ContextSelect } from "@/components/context-select";
+import { SelectorSkeleton } from "@/components/context-select/skeleton";
 import { Page } from "@/components/page-container";
 import { ChatInterface } from "@/features/chat/chat-interface";
-import { getCompanies } from "@/features/companies/getCompanies";
+import { CompanySelect } from "@/features/companies/company-select";
 import type { RouteParams } from "@/lib/params";
+import { Suspense } from "react";
 
 type SearchParams = {
   /** company name */
@@ -13,19 +14,14 @@ export default async function ChatPage(props: RouteParams<SearchParams>) {
   const { searchParams } = props;
 
   const symbol = (await searchParams)?.q?.toString() ?? "";
-  const companies = await getCompanies();
 
   return (
     <Page>
       <Page.Header>
         <Page.Title>Chat</Page.Title>
-        <ContextSelect
-          currentKey={symbol}
-          displayKey
-          items={companies}
-          redirectPath="/chat"
-          title="company"
-        />
+        <Suspense fallback={<SelectorSkeleton title="company" />}>
+          <CompanySelect symbol={symbol} />
+        </Suspense>
       </Page.Header>
       <Page.Content>
         <ChatInterface company={symbol} />

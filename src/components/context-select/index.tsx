@@ -1,6 +1,6 @@
-import { capitalize } from "@/lib/string";
-import { redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { ContextPopover } from "./popover";
+import { ContextWrapper } from "./text-labels";
 import type { ContextSelectProps } from "./types";
 import { formatName } from "./utils";
 
@@ -38,29 +38,19 @@ import { formatName } from "./utils";
  * ```
  */
 export async function ContextSelect(props: ContextSelectProps) {
-  const { currentKey, items, displayKey = false, redirectPath, title } = props;
+  const { currentKey, items, displayKey = false, title } = props;
 
   let name = "Make a selection";
   if (currentKey) {
     const exists = items.find((item) => item.symbol === currentKey);
-    if (!exists) {
-      redirect(redirectPath);
-    }
+    if (!exists) notFound();
 
     name = formatName(exists.name, displayKey && exists.symbol);
   }
 
   return (
-    <div className="flex w-[300px] flex-col gap-2">
-      <span className="font-bold text-gray-800 dark:text-gray-100">
-        {capitalize(title)}
-      </span>
-
+    <ContextWrapper title={title}>
       <ContextPopover {...props} currentItem={name} />
-
-      <span className="text-muted-foreground text-sm">
-        This is the {title} that will be used for reference.
-      </span>
-    </div>
+    </ContextWrapper>
   );
 }

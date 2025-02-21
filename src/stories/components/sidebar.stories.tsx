@@ -14,7 +14,7 @@ type Story = StoryObj<typeof AppSidebar>;
 export const Default: Story = {
   name: "Default",
   render: () => (
-    <SidebarProvider defaultOpen={true}>
+    <SidebarProvider defaultOpen>
       <AppSidebar />
     </SidebarProvider>
   ),

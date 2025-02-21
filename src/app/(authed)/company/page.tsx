@@ -1,11 +1,15 @@
-import { ContextSelect } from "@/components/context-select";
+import { SelectorSkeleton } from "@/components/context-select/skeleton";
 import { Page } from "@/components/page-container";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import CompanyDetails from "@/features/companies/company-details";
-import { getCompanies } from "@/features/companies/getCompanies";
+import {
+  CompanyDetails,
+  LoadingDetails,
+} from "@/features/companies/company-details";
+import { CompanySelect } from "@/features/companies/company-select";
 import type { RouteParams } from "@/lib/params";
 import { InfoIcon } from "lucide-react";
+import { Suspense } from "react";
 
 type SearchParams = {
   // q is used for company stock symbol
@@ -16,23 +20,24 @@ export default async function CompanyPage(props: RouteParams<SearchParams>) {
   const { searchParams } = props;
 
   const symbol = (await searchParams)?.q?.toString() ?? "";
-  const companies = await getCompanies();
 
   return (
     <ScrollArea className="h-full">
       <Page>
         <Page.Header>
           <Page.Title>Company</Page.Title>
-          <ContextSelect
-            currentKey={symbol}
-            displayKey
-            items={companies}
-            redirectPath="/company"
-            title="company"
-          />
+          <Suspense fallback={<SelectorSkeleton title="company" />}>
+            <CompanySelect symbol={symbol} />
+          </Suspense>
         </Page.Header>
         <Page.Content className="w-7/8">
-          {!symbol ? <NoCompanySelected /> : <CompanyDetails symbol={symbol} />}
+          {!symbol ? (
+            <NoCompanySelected />
+          ) : (
+            <Suspense fallback={<LoadingDetails />}>
+              <CompanyDetails symbol={symbol} />
+            </Suspense>
+          )}
         </Page.Content>
       </Page>
     </ScrollArea>

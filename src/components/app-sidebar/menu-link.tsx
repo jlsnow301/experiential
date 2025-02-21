@@ -22,7 +22,7 @@ export function MenuLink(props: Props) {
   const Icon = iconMap[pathname as keyof typeof iconMap];
 
   // No need for huge strings here
-  const currentKey = useSearchParams().get("q")?.slice(0, 6);
+  const currentKey = useSearchParams()?.get("q")?.slice(0, 6);
 
   return (
     <SidebarMenuItem>

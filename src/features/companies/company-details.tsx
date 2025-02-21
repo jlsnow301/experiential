@@ -1,3 +1,4 @@
+import { LoadingSpinner } from "@/components/loading-spinner";
 import { AnimatedCards } from "./animated-cards";
 import { getCompanyData } from "./getCompanyData";
 import { NoDataAvailable } from "./no-data";
@@ -15,7 +16,7 @@ const sections = new Map<string, keyof Company>([
   ["SWOT Analysis", "swotAnalysis"],
 ]);
 
-export default async function CompanyDetails(props: Props) {
+export async function CompanyDetails(props: Props) {
   const { symbol } = props;
 
   const company = await getCompanyData(symbol);
@@ -35,4 +36,13 @@ export default async function CompanyDetails(props: Props) {
   }
 
   return <AnimatedCards items={items} />;
+}
+
+export function LoadingDetails() {
+  return (
+    <div className="flex h-[500px] w-full flex-col items-center justify-center gap-8">
+      <LoadingSpinner />
+      <p className="text-muted-foreground">Loading company details...</p>
+    </div>
+  );
 }
