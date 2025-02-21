@@ -13,7 +13,7 @@ const sections = {
   financialInsights: "financialInsights",
   keyPeople: "keyPeople",
   swotAnalysis: "swotAnalysis",
-};
+} as const;
 
 export async function CompanyDetails(props: Props) {
   const { symbol } = props;
