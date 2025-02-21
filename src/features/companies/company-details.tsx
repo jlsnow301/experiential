@@ -1,4 +1,3 @@
-import { LoadingSpinner } from "@/components/loading-spinner";
 import { AnimatedCards } from "./animated-cards";
 import { getCompanyData } from "./getCompanyData";
 import { NoDataAvailable } from "./no-data";
@@ -36,13 +35,4 @@ export async function CompanyDetails(props: Props) {
   }
 
   return <AnimatedCards items={items} />;
-}
-
-export function LoadingDetails() {
-  return (
-    <div className="flex h-[500px] w-full flex-col items-center justify-center gap-8">
-      <LoadingSpinner />
-      <p className="text-muted-foreground">Loading company details...</p>
-    </div>
-  );
 }

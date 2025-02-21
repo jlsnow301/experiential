@@ -1,11 +1,9 @@
 import { SelectorSkeleton } from "@/components/context-select/skeleton";
+import { LoadingSpinner } from "@/components/loading-spinner";
 import { Page } from "@/components/page-container";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import {
-  CompanyDetails,
-  LoadingDetails,
-} from "@/features/companies/company-details";
+import { CompanyDetails } from "@/features/companies/company-details";
 import { CompanySelect } from "@/features/companies/company-select";
 import type { RouteParams } from "@/lib/params";
 import { InfoIcon } from "lucide-react";
@@ -56,6 +54,15 @@ function NoCompanySelected() {
           Make a selection from the dropdown above
         </AlertDescription>
       </Alert>
+    </div>
+  );
+}
+
+function LoadingDetails() {
+  return (
+    <div className="flex h-[500px] w-full flex-col items-center justify-center gap-8">
+      <LoadingSpinner />
+      <p className="text-muted-foreground">Loading company details...</p>
     </div>
   );
 }
