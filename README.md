@@ -29,9 +29,15 @@ pnpm install
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-## Frontend guide
+## Contributing guide
 
-Check the docs here: [Frontend guide](.github/guides/frontend.md)
+Some basic guidelines for contributing to the project.
+
+- [Contributing guide](.github/guides/contributing.md)
+
+## Frontend docs
+
+Check the docs here: [Frontend docs](.github/guides/frontend.md)
 
 ## Storybook guide
 
