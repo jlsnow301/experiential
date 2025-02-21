@@ -29,7 +29,11 @@ pnpm install
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-## Storybook
+## Frontend guide
+
+Check the docs here: [Frontend guide](.github/guides/frontend.md)
+
+## Storybook guide
 
 Run the storybook server to test components and pages in isolation:
 
@@ -38,10 +42,6 @@ pnpm storybook
 ```
 
 Open [http://localhost:6006](http://localhost:6006) with your browser to see the result.
-
-### Frontend guide
-
-Check the docs here: [Frontend guide](.github/guides/frontend.md)
 
 ### Writing stories
 
