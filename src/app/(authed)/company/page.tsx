@@ -2,7 +2,6 @@ import { SelectorSkeleton } from "@/components/context-select/skeleton";
 import { LoadingSpinner } from "@/components/loading-spinner";
 import { Page } from "@/components/page-container";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { CompanyDetails } from "@/features/companies/company-details";
 import { CompanySelect } from "@/features/companies/company-select";
 import type { RouteParams } from "@/lib/params";
@@ -20,25 +19,23 @@ export default async function CompanyPage(props: RouteParams<SearchParams>) {
   const symbol = (await searchParams)?.q?.toString() ?? "";
 
   return (
-    <ScrollArea className="h-full">
-      <Page>
-        <Page.Header>
-          <Page.Title>Company</Page.Title>
-          <Suspense fallback={<SelectorSkeleton title="company" />}>
-            <CompanySelect redirectPath="/company" symbol={symbol} />
+    <Page>
+      <Page.Header>
+        <Page.Title>Company</Page.Title>
+        <Suspense fallback={<SelectorSkeleton title="company" />}>
+          <CompanySelect redirectPath="/company" symbol={symbol} />
+        </Suspense>
+      </Page.Header>
+      <Page.Content className="flex-col items-center gap-2 overflow-hidden">
+        {!symbol ? (
+          <NoCompanySelected />
+        ) : (
+          <Suspense fallback={<LoadingDetails />}>
+            <CompanyDetails symbol={symbol} />
           </Suspense>
-        </Page.Header>
-        <Page.Content className="w-7/8">
-          {!symbol ? (
-            <NoCompanySelected />
-          ) : (
-            <Suspense fallback={<LoadingDetails />}>
-              <CompanyDetails symbol={symbol} />
-            </Suspense>
-          )}
-        </Page.Content>
-      </Page>
-    </ScrollArea>
+        )}
+      </Page.Content>
+    </Page>
   );
 }
 
