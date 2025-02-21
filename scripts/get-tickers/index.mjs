@@ -52,6 +52,7 @@ export async function handler() {
     console.error("Error fetching tickers.");
     console.error(error);
 
+    await client.end();
     process.exit(1);
   }
 }

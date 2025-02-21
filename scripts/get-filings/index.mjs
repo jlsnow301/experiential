@@ -91,7 +91,10 @@ export async function handler() {
       }),
     };
   } catch (error) {
+    console.error("Error processing filings.");
     console.error(error);
+
+    await client.end();
     process.exit(1);
   }
 }

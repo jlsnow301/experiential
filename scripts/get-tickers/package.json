@@ -2,6 +2,8 @@
   "name": "get-tickers",
   "version": "1.0.0",
   "type": "module",
+  "description": "Gets tickers from the SEC and uploads them to the database",
+  "private": true,
   "dependencies": {
     "pg": "^8.13.3"
   },
