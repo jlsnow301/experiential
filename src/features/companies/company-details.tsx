@@ -1,4 +1,3 @@
-import { AnimatedCards } from "./animated-cards";
 import { getCompanyData } from "./getCompanyData";
 import { NoDataAvailable } from "./no-data";
 import type { Company, DataItem } from "./types";
@@ -35,5 +34,5 @@ export async function CompanyDetails(props: Props) {
     }
   }
 
-  return <AnimatedCards items={items} />;
+  return <>Company details</>;
 }

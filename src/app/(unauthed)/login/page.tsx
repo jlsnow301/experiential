@@ -17,8 +17,9 @@ export default function LoginPage() {
       <Card>
         <CardHeader>
           <CardTitle className="text-2xl">Login</CardTitle>
-          <CardDescription>
-            Enter your email below to login to your account.
+          <CardDescription className="text-red-500">
+            This is a dummy login. <br />
+            Use any email and password to login.
           </CardDescription>
         </CardHeader>
         <CardContent>
