@@ -14,7 +14,7 @@
 1. Clone the repository
 
 ```bash
-git clone https://github.com/taylorpapke/ux.git
+git clone https://github.com/jlsnow301/experiential.git
 ```
 
 2. Install the dependencies:
@@ -38,6 +38,10 @@ pnpm storybook
 ```
 
 Open [http://localhost:6006](http://localhost:6006) with your browser to see the result.
+
+### Frontend guide
+
+Check the docs here: [Frontend guide](.github/guides/frontend.md)
 
 ### Writing stories
 
