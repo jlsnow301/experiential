@@ -16,6 +16,8 @@ We prioritize code readability over premature optimization. Clear, maintainable 
 - Keep PRs focused and reasonably sized for effective review.
 - Fill out PR descriptions to answer the "what" and "why" of the changes you're making.
 
+**Remember:** Code review is never personal and shouldn't be taken as such. If you're not breaking things you aren't trying.
+
 ### AI Usage Guidelines
 
 While AI tools (like GitHub Copilot or ChatGPT) can be helpful for:
