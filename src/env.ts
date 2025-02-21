@@ -11,6 +11,7 @@ export const env = createEnv({
     AWS_SECRET_ACCESS_KEY: z.string().min(1),
     AWS_REGION: z.string().min(1),
     KNOWLEDGE_BASE_ID: z.string().min(1),
+    DATABASE_URL: z.string().min(1),
   },
 
   //   client: {},
@@ -20,6 +21,7 @@ export const env = createEnv({
     AWS_SECRET_ACCESS_KEY: process.env.AWS_SECRET_ACCESS_KEY,
     AWS_REGION: process.env.AWS_REGION,
     KNOWLEDGE_BASE_ID: process.env.KNOWLEDGE_BASE_ID,
+    DATABASE_URL: process.env.DATABASE_URL,
   },
 
   //   emptyStringAsUndefined: true,

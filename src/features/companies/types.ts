@@ -1,10 +1,8 @@
-export type Company = {
-  symbol: string;
+import type { companies } from "@/db/schema";
+
+export type Company = typeof companies.$inferSelect;
+
+export type DataItem = {
   title: string;
-} & Partial<{
-  businessImperative: string;
-  keyRisksIssues: string;
-  financialInsights: string;
-  keyPeople: string;
-  swotAnalysis: string;
-}>;
+  content: string;
+};

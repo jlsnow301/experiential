@@ -3,7 +3,7 @@ import { Page } from "@/components/page-container";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import CompanyDetails from "@/features/companies/company-details";
-import { getDummyCompanies } from "@/features/companies/getCompanies";
+import { getCompanies } from "@/features/companies/getCompanies";
 import type { RouteParams } from "@/lib/params";
 import { InfoIcon } from "lucide-react";
 
@@ -16,7 +16,7 @@ export default async function CompanyPage(props: RouteParams<SearchParams>) {
   const { searchParams } = props;
 
   const symbol = (await searchParams)?.q?.toString() ?? "";
-  const companies = await getDummyCompanies();
+  const companies = await getCompanies();
 
   return (
     <ScrollArea className="h-full">
@@ -27,7 +27,7 @@ export default async function CompanyPage(props: RouteParams<SearchParams>) {
             currentKey={symbol}
             displayKey
             items={companies}
-            redirectPath="/chat"
+            redirectPath="/company"
             title="company"
           />
         </Page.Header>

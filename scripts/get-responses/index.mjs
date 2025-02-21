@@ -1,5 +1,4 @@
 import { BedrockAgentRuntimeClient } from "@aws-sdk/client-bedrock-agent-runtime";
-// @ts-ignore
 import pkg from "pg";
 import { getQuestions, getResponses } from "./utils.mjs";
 /** @import { Company } from "./types.mjs"; */
@@ -56,7 +55,7 @@ export async function handler() {
         id,
       ]);
 
-      console.log(`Updated ${id} with responses`);
+      console.log(`Updated id ${id} with responses`);
     }
 
     await client.end();

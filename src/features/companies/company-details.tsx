@@ -1,10 +1,19 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
+import { AnimatedCards } from "./animated-cards";
 import { getCompanyData } from "./getCompanyData";
+import { NoDataAvailable } from "./no-data";
+import type { Company, DataItem } from "./types";
 
 type Props = {
   symbol: string;
 };
+
+const sections = new Map<string, keyof Company>([
+  ["Company Details", "businessImperative"],
+  ["Key Risks & Issues", "keyRisks"],
+  ["Financial Insights", "financialInsights"],
+  ["Key People", "keyPeople"],
+  ["SWOT Analysis", "swotAnalysis"],
+]);
 
 export default async function CompanyDetails(props: Props) {
   const { symbol } = props;
@@ -12,29 +21,18 @@ export default async function CompanyDetails(props: Props) {
   const company = await getCompanyData(symbol);
   if (!company) return;
 
-  const items = [
-    { title: "Company Details", content: company.businessImperative },
-    { title: "Key Risks & Issues", content: company.keyRisksIssues },
-    { title: "Financial Insights", content: company.financialInsights },
-    { title: "Key People", content: company.keyPeople },
-    { title: "SWOT Analysis", content: company.swotAnalysis },
-  ];
+  if (!company.businessImperative) {
+    return <NoDataAvailable symbol={symbol} />;
+  }
 
-  return (
-    <div className="flex w-full flex-col gap-8">
-      {items.map((item, index) => (
-        <div
-          key={item.title}
-          className={cn("w-3/4", index % 2 === 0 ? "self-start" : "self-end")}
-        >
-          <Card>
-            <CardHeader>
-              <CardTitle>{item.title}</CardTitle>
-            </CardHeader>
-            <CardContent>{item.content}</CardContent>
-          </Card>
-        </div>
-      ))}
-    </div>
-  );
+  const items: DataItem[] = [];
+
+  for (const [title, key] of sections.entries()) {
+    const content = company[key];
+    if (content && typeof content === "string") {
+      items.push({ title, content });
+    }
+  }
+
+  return <AnimatedCards items={items} />;
 }

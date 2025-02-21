@@ -1,6 +1,5 @@
 // @ts-ignore We'll have this in the lambda
 import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
-// @ts-ignore We'll have this in the lambda too
 import pkg from "pg";
 import { getFiling } from "./get-filing.mjs";
 import { createMetadata, delay } from "./utils.mjs";

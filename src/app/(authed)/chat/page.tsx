@@ -1,7 +1,7 @@
 import { ContextSelect } from "@/components/context-select";
 import { Page } from "@/components/page-container";
 import { ChatInterface } from "@/features/chat/chat-interface";
-import { getDummyCompanies } from "@/features/companies/getCompanies";
+import { getCompanies } from "@/features/companies/getCompanies";
 import type { RouteParams } from "@/lib/params";
 
 type SearchParams = {
@@ -13,7 +13,7 @@ export default async function ChatPage(props: RouteParams<SearchParams>) {
   const { searchParams } = props;
 
   const symbol = (await searchParams)?.q?.toString() ?? "";
-  const companies = await getDummyCompanies();
+  const companies = await getCompanies();
 
   return (
     <Page>
