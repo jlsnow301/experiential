@@ -8,7 +8,7 @@ We prioritize code readability over premature optimization. Clear, maintainable 
 
 ### Collaboration Best Practices
 
-- Do not merge directly to main. Create a PR.
+- Do not commit directly to main. Create a PR.
 - You do not need to PR between secondary branches.
 - Give others time to review before merging PRs
 - Respond to review comments promptly and respectfully. Do not resolve reviews without addressing the comments.
