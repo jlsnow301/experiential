@@ -6,7 +6,7 @@ import type { RouteParams } from "@/lib/params";
 import { Suspense } from "react";
 
 type SearchParams = {
-  /** company name */
+  /** company stock symbol */
   q: string;
 };
 
