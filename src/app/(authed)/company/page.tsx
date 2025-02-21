@@ -25,7 +25,7 @@ export default async function CompanyPage(props: RouteParams<SearchParams>) {
         <Page.Header>
           <Page.Title>Company</Page.Title>
           <Suspense fallback={<SelectorSkeleton title="company" />}>
-            <CompanySelect symbol={symbol} />
+            <CompanySelect redirectPath="/company" symbol={symbol} />
           </Suspense>
         </Page.Header>
         <Page.Content className="w-7/8">

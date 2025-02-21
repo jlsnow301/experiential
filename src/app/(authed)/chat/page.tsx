@@ -20,7 +20,7 @@ export default async function ChatPage(props: RouteParams<SearchParams>) {
       <Page.Header>
         <Page.Title>Chat</Page.Title>
         <Suspense fallback={<SelectorSkeleton title="company" />}>
-          <CompanySelect symbol={symbol} />
+          <CompanySelect redirectPath="/chat" symbol={symbol} />
         </Suspense>
       </Page.Header>
       <Page.Content>

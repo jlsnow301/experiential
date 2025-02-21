@@ -2,11 +2,12 @@ import { ContextSelect } from "@/components/context-select";
 import { getCompanies } from "./getCompanies";
 
 type Props = {
+  redirectPath: string;
   symbol: string;
 };
 
 export async function CompanySelect(props: Props) {
-  const { symbol } = props;
+  const { symbol, redirectPath } = props;
 
   const companies = await getCompanies();
 
@@ -15,7 +16,7 @@ export async function CompanySelect(props: Props) {
       currentKey={symbol}
       displayKey
       items={companies}
-      redirectPath="/chat"
+      redirectPath={redirectPath}
       title="company"
     />
   );
