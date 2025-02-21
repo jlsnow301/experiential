@@ -5,9 +5,9 @@
 ### Required tools
 
 - [Git](https://git-scm.com/downloads)
-- [Node.js](https://nodejs.org/en/download/) (recommended: LTS)
-- [pnpm](https://pnpm.io/installation) (recommended: Don't use corepack)
-- [biome extension](https://marketplace.visualstudio.com/items?itemName=biomejs.biome) (recommended: if you're using VSCode)
+- [Node.js](https://nodejs.org/en/download/) (LTS)
+- [pnpm](https://pnpm.io/installation) (Don't use corepack)
+- [biome extension](https://biomejs.dev/guides/editors/first-party-extensions/) (You'll need this else you must run it manually)
 
 ### Setup
 
