@@ -33,7 +33,7 @@ They should not be used as a primary source for:
 - Architecture decisions
 - Security-critical components
 
-Always review and understand any AI-suggested code thoroughly before implementing. Use AI as a learning tool rather than a black box solution.
+Always review and understand any AI-suggested code thoroughly before implementing. Use AI as a learning tool rather than a black box solution. You should always assume code directly written by the AI is sampled from the worst code on the internet. Use the AI only as a starting point.
 
 ## Code Quality
 
