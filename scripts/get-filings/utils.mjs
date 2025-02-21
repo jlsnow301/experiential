@@ -1,4 +1,3 @@
-import { tickers } from "./index.mjs";
 /** @import { CompanyTicker, SECSubmission } from './types.mjs' */
 
 const headers = {
@@ -14,45 +13,6 @@ const headers = {
  */
 export async function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-/**
- * Gets all symbols and their CIKs
- * @returns {Promise<Record<string, CompanyTicker>>}
- */
-export async function getTickers() {
-  // The sec likes to throw a text file back sometimes, so we retry
-  let attempts = 3;
-  while (attempts > 0) {
-    try {
-      const response = await fetch(
-        "https://www.sec.gov/files/company_tickers.json",
-        { headers },
-      );
-
-      const json = await response.json();
-
-      return json;
-    } catch (error) {
-      console.error("Error fetching tickers:", error);
-      attempts--;
-    }
-  }
-
-  throw new Error("Failed to fetch tickers");
-}
-
-/**
- * Gets the CIK for a given ticker
- * @param {string} ticker - The ticker to get the CIK for
- * @returns {string | undefined} The CIK for the given ticker
- */
-export function getCIK(ticker) {
-  const found = Object.values(tickers).find((company) => {
-    return company.ticker.toLowerCase() === ticker.toLowerCase();
-  });
-
-  return found?.cik_str.toString().padStart(10, "0");
 }
 
 /**

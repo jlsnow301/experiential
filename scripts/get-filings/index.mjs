@@ -1,11 +1,10 @@
-import { DynamoDBClient, ScanCommand } from "@aws-sdk/client-dynamodb";
+// @ts-ignore We'll have this in the lambda
 import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+// @ts-ignore We'll have this in the lambda too
+import pkg from "pg";
 import { getFiling } from "./get-filing.mjs";
-import { createMetadata, delay, getTickers } from "./utils.mjs";
-/** @import { CompanyTicker, DynamoResponse } from './types.mjs' */
-
-/**  @type {Record<string, CompanyTicker>} */
-export let tickers = {};
+import { createMetadata, delay } from "./utils.mjs";
+/** @import { CompanyTicker } from './types.mjs' */
 
 /**
  * Half second delay between each request to avoid rate limiting.
@@ -16,31 +15,41 @@ export let tickers = {};
 const SEC_REQUIRED_DELAY = 500;
 
 const s3 = new S3Client();
-const dynamodb = new DynamoDBClient();
+
+const client = new pkg.Client({
+  connectionString: process.env.DATABASE_URL,
+});
 
 export async function handler() {
   try {
+    console.log("Scheduled execution started");
+
     const filingType = process.env.FILING_TYPE;
-    if (filingType !== "10-K" && filingType !== "10-Q")
+    if (filingType !== "10-K" && filingType !== "10-Q") {
       throw new Error("Invalid filing type");
+    }
 
-    tickers = await getTickers();
+    const dbUrl = process.env.DATABASE_URL;
+    const tableName = process.env.TABLE_NAME;
+    if (!dbUrl || !tableName) {
+      throw new Error("Missing db environment variables");
+    }
 
-    const dynamoCmd = new ScanCommand({
-      TableName: "CompanyTickers",
-    });
+    await client.connect();
 
-    /** @type {DynamoResponse} */
-    const response = await dynamodb.send(dynamoCmd);
+    // Select just the ticker and cik_str
+    const response = await client.query(
+      `SELECT ticker, cik_str FROM ${tableName}`,
+    );
 
-    const companies = response?.Items ?? [];
+    /** @type {CompanyTicker[]} */
+    const companies = response?.rows ?? [];
 
     for (const dbEntry of companies) {
-      const ticker = dbEntry.ticker?.S;
-      if (!ticker) continue;
+      const { ticker } = dbEntry;
 
       try {
-        const filing = await getFiling(ticker, filingType);
+        const filing = await getFiling(dbEntry, filingType);
 
         const filename = `${ticker}_${filingType}_${filing.filingDate}.htm`;
         const putFile = new PutObjectCommand({
@@ -70,7 +79,17 @@ export async function handler() {
       }
     }
 
+    await client.end();
     console.info("Completed all uploads.");
+
+    return {
+      statusCode: 200,
+      body: JSON.stringify({
+        success: true,
+        message: `Uploaded ${companies.length} filings`,
+        timestamp: new Date().toISOString(),
+      }),
+    };
   } catch (error) {
     console.error(error);
     process.exit(1);

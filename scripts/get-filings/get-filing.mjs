@@ -1,21 +1,18 @@
-import { tickers } from "./index.mjs";
-import { downloadFiling, getCIK, getCompanySubmissions } from "./utils.mjs";
-/** @import { Entry } from "./types.mjs"; */
+import { downloadFiling, getCompanySubmissions } from "./utils.mjs";
+/** @import { CompanyTicker, Entry } from "./types.mjs"; */
 
 /**
  * Primary procedural function for getting a company filing
- * @param {string} ticker - The ticker to get the filing for
+ * @param {CompanyTicker} dbEntry - The database entry to get the filing for
  * @param {string} filingType - The type of filing to get
  * @returns {Promise<Entry>} The filing
  */
-export async function getFiling(ticker, filingType) {
+export async function getFiling(dbEntry, filingType) {
+  const { cik_str, ticker } = dbEntry;
+  const paddedCik = String(cik_str).padStart(10, "0");
+
   try {
-    if (!tickers) throw new Error("No tickers loaded");
-
-    const cik = await getCIK(ticker);
-    if (!cik) throw new Error(`CIK not found for ${ticker}`);
-
-    const submissions = await getCompanySubmissions(cik);
+    const submissions = await getCompanySubmissions(paddedCik);
     if (!submissions) throw new Error(`Submissions not found for ${ticker}`);
 
     const recentFilings = submissions.filings.recent;
@@ -33,7 +30,11 @@ export async function getFiling(ticker, filingType) {
     const primaryDocument = recentFilings.primaryDocument[filingIndex];
     const filingDate = recentFilings.filingDate[filingIndex];
 
-    const content = await downloadFiling(cik, accessionNumber, primaryDocument);
+    const content = await downloadFiling(
+      paddedCik,
+      accessionNumber,
+      primaryDocument,
+    );
     if (!content) throw new Error(`Content not found for ${ticker}`);
 
     return {
@@ -41,13 +42,10 @@ export async function getFiling(ticker, filingType) {
       filingDate,
     };
   } catch (error) {
-    if (error instanceof Error) {
-      throw new Error(
-        `Failed to get ${filingType} filing for ${ticker}: ${error.message}`,
-      );
-    }
+    const message = error instanceof Error ? error.message : "Unknown error";
+
     throw new Error(
-      `Failed to get ${filingType} filing for ${ticker}: Unknown error`,
+      `Failed to get ${filingType} filing for ${ticker}: ${message}`,
     );
   }
 }

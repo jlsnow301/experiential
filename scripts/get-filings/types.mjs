@@ -1,18 +1,7 @@
 /**
- * @typedef {Object} DynamoResponse - Response from a DynamoDB scan
- * @property {Array<CompanyTicker>} Items
- */
-
-/**
- * @typedef {Object} DynamoEntry
- * @property {string} S
- */
-
-/**
  * @typedef {Object} CompanyTicker
- * @property {DynamoEntry} ticker - Their stock symbol
- * @property {DynamoEntry} cik_str - Their ID
- * @property {DynamoEntry} title - Company name
+ * @property {string} ticker - Their stock symbol
+ * @property {number} cik_str - Their ID
  */
 
 /**
