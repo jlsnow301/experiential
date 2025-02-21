@@ -1,4 +1,4 @@
-# UX
+# Experiential Web App
 
 ## Getting started
 
@@ -29,17 +29,17 @@ pnpm install
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-## Contributing guide
+## Guides
 
-Some basic guidelines for contributing to the project.
+### Contributing guide
 
-- [Contributing guide](.github/guides/contributing.md)
+[Contributing](.github/guides/contributing.md)
 
-## Frontend docs
+### Frontend docs
 
-Check the docs here: [Frontend docs](.github/guides/frontend.md)
+[Frontend](.github/guides/frontend.md)
 
-## Storybook guide
+### Storybook guide
 
 Run the storybook server to test components and pages in isolation:
 
