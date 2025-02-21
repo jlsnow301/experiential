@@ -7,13 +7,13 @@ type Props = {
   symbol: string;
 };
 
-const sections = new Map<string, keyof Company>([
-  ["Company Details", "businessImperative"],
-  ["Key Risks & Issues", "keyRisks"],
-  ["Financial Insights", "financialInsights"],
-  ["Key People", "keyPeople"],
-  ["SWOT Analysis", "swotAnalysis"],
-]);
+const sections = {
+  businessImperative: "businessImperative",
+  keyRisks: "keyRisks",
+  financialInsights: "financialInsights",
+  keyPeople: "keyPeople",
+  swotAnalysis: "swotAnalysis",
+};
 
 export async function CompanyDetails(props: Props) {
   const { symbol } = props;
@@ -27,8 +27,9 @@ export async function CompanyDetails(props: Props) {
 
   const items: DataItem[] = [];
 
-  for (const [title, key] of sections.entries()) {
-    const content = company[key];
+  for (const [title, key] of Object.entries(sections)) {
+    // Object.entries isn't type safe!
+    const content = company[key as keyof Company];
     if (content && typeof content === "string") {
       items.push({ title, content });
     }
