@@ -8,7 +8,7 @@
 - [Node.js](https://nodejs.org/en/download/) (LTS)
 - [pnpm](https://pnpm.io/installation) (Don't use corepack)
 - [biome extension](https://biomejs.dev/guides/editors/first-party-extensions/) (You'll need this else you must run it manually)
-- a `.local.env` file, ask a team member
+- a `.env.local` file, ask a team member
 
 ### Setup
 
