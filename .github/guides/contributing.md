@@ -48,7 +48,7 @@ Always review and understand any AI-suggested code thoroughly before implementin
 - Use `type` over `interface` for consistency and clarity
 - The goal of typescript is to write the minimal amount possible which satisfies type safety for your use case.
 - Typescript is a false sense of security. It serves only to assist you in holding items.
-- It's okay to use any if you are smarter than TypeScript, but never lazier.
+- It's okay to use `any` if you are smarter than TypeScript, but never lazier.
 
 ### React
 
