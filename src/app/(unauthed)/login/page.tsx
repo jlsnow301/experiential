@@ -13,8 +13,8 @@ import Link from "next/link";
 
 export default function LoginPage() {
   return (
-    <div className="flex flex-1 items-center justify-center gap-24">
-      <Card>
+    <div className="flex flex-1 flex-col items-center justify-center gap-8 sm:gap-24 sm:flex-row">
+      <Card className="max-w-md sm:max-w-none">
         <CardHeader>
           <CardTitle className="text-2xl">Login</CardTitle>
           <CardDescription className="text-red-500">
