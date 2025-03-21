@@ -13,8 +13,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Login Page",
-  description: "Login to your account",
+  title: "Generative Ai Login Page",
+  description: "Login to your EXP Ai account",
 };
 
 export default function LoginPage() {

@@ -4,8 +4,8 @@ import type { RouteParams } from "@/lib/params";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Industry Page",
-  description: "Industry page",
+  title: "EXP Ai Industry Page",
+  description: "EXP Ai Industry page",
 };
 
 type SearchParams = {

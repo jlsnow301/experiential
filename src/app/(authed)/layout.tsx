@@ -4,8 +4,8 @@ import type { Metadata } from "next";
 import type { PropsWithChildren } from "react";
 
 export const metadata: Metadata = {
-  title: "Authenticated Layout",
-  description: "Layout for authenticated users",
+  title: "EXP Ai Authenticated Layout",
+  description: "EXP Ai Layout for authenticated users",
 };
 
 export default async function AuthedLayout(props: PropsWithChildren) {
