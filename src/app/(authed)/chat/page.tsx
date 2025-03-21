@@ -4,6 +4,12 @@ import { ChatInterface } from "@/features/chat/chat-interface";
 import { CompanySelect } from "@/features/companies/company-select";
 import type { RouteParams } from "@/lib/params";
 import { Suspense } from "react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Chat Page",
+  description: "Chat page",
+};
 
 type SearchParams = {
   /** company stock symbol */

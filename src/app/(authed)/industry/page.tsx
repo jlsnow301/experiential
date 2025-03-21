@@ -1,6 +1,12 @@
 import { ContextSelect } from "@/components/context-select";
 import { Page } from "@/components/page-container";
 import type { RouteParams } from "@/lib/params";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Industry Page",
+  description: "Industry page",
+};
 
 type SearchParams = {
   /** industry name **/
