@@ -2,6 +2,12 @@
 
 import { Button } from "@/components/ui/button";
 import type { ErrorProps } from "@/lib/params";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Error Page",
+  description: "Error page",
+};
 
 export default function ErrorPage(props: ErrorProps) {
   const { reset } = props;

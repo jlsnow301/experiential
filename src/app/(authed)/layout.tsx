@@ -1,6 +1,12 @@
 import { AppSidebar } from "@/components/app-sidebar";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import type { Metadata } from "next";
 import type { PropsWithChildren } from "react";
+
+export const metadata: Metadata = {
+  title: "Authenticated Layout",
+  description: "Layout for authenticated users",
+};
 
 export default async function AuthedLayout(props: PropsWithChildren) {
   const { children } = props;

@@ -6,7 +6,13 @@ import { CompanyDetails } from "@/features/companies/company-details";
 import { CompanySelect } from "@/features/companies/company-select";
 import type { RouteParams } from "@/lib/params";
 import { InfoIcon } from "lucide-react";
+import type { Metadata } from "next";
 import { Suspense } from "react";
+
+export const metadata: Metadata = {
+  title: "Company Page",
+  description: "Company page",
+};
 
 type SearchParams = {
   // q is used for company stock symbol
