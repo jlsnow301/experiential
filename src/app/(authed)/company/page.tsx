@@ -10,8 +10,8 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
-  title: "Company Page",
-  description: "Company page",
+  title: "EXP Ai Company Page",
+  description: "EXP Ai Company page",
 };
 
 type SearchParams = {

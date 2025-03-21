@@ -7,8 +7,8 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
-  title: "Chat Page",
-  description: "Chat page",
+  title: "EXP Ai Chat Page",
+  description: "EXP Ai Chat page",
 };
 
 type SearchParams = {
