@@ -6,8 +6,8 @@ import { CompanyDetails } from "@/features/companies/company-details";
 import { CompanySelect } from "@/features/companies/company-select";
 import type { RouteParams } from "@/lib/params";
 import { InfoIcon } from "lucide-react";
-import { Suspense } from "react";
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: "Company Page",
