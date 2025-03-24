@@ -6,31 +6,30 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { getCompanyData } from "./getCompanyData";
+import { getCompanyResponses } from "./getResponses";
 import { NoDataAvailable } from "./no-data";
 import { type Section, sections } from "./sections";
 import { SwotAnalysis } from "./swot-analysis";
-import type { Company } from "./types";
+import type { Company, CompanyResponses } from "./types";
 
 type Props = {
-  symbol: string;
+  company: Company;
 };
 
 export async function CompanyDetails(props: Props) {
-  const { symbol } = props;
+  const { company } = props;
 
-  const company = await getCompanyData(symbol);
-  if (!company) return;
+  const responses = await getCompanyResponses(company.cikStr);
 
-  if (!company.businessImperative) {
-    return <NoDataAvailable symbol={symbol} />;
+  if (!responses.businessImperative) {
+    return <NoDataAvailable symbol={company.ticker} />;
   }
 
   // We only want to show sections that have content
   const items: Section[] = [];
 
   for (const section of sections) {
-    const content = company[section.key as keyof Company];
+    const content = responses[section.key as keyof CompanyResponses];
     if (content && typeof content === "string") {
       items.push({ ...section, content });
     }
@@ -40,8 +39,8 @@ export async function CompanyDetails(props: Props) {
     <>
       <Card className="w-full">
         <CardHeader>
-          <CardTitle>{company.name}</CardTitle>
-          <CardDescription>{company.symbol}</CardDescription>
+          <CardTitle>{company.title}</CardTitle>
+          <CardDescription>{company.ticker}</CardDescription>
         </CardHeader>
       </Card>
 
