@@ -2,6 +2,8 @@ import { ContextSelect } from "@/components/context-select";
 import { Page } from "@/components/page-container";
 import type { RouteParams } from "@/lib/params";
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import {IndustryDashboard} from "@/features/industry/industry-dashboard";
 
 export const metadata: Metadata = {
   title: "EXP Ai Industry Page",
@@ -36,7 +38,10 @@ export default async function IndustryPage(props: RouteParams<SearchParams>) {
           title="industry"
         />
       </Page.Header>
-      <Page.Content>Test</Page.Content>
+      <Page.Content>
+        Test
+        <IndustryDashboard />
+      </Page.Content>
     </Page>
   );
 }
