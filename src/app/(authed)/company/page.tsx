@@ -4,6 +4,7 @@ import { Page } from "@/components/page-container";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { CompanyDetails } from "@/features/companies/company-details";
 import { CompanySelect } from "@/features/companies/company-select";
+import { getCachedCompanies } from "@/features/companies/getCompanies";
 import type { RouteParams } from "@/lib/params";
 import { InfoIcon } from "lucide-react";
 import type { Metadata } from "next";
@@ -22,22 +23,29 @@ type SearchParams = {
 export default async function CompanyPage(props: RouteParams<SearchParams>) {
   const { searchParams } = props;
 
-  const symbol = (await searchParams)?.q?.toString() ?? "";
+  const ticker = (await searchParams)?.q?.toString() ?? "";
+  const companies = await getCachedCompanies();
+
+  const company = companies.find((c) => c.ticker === ticker);
 
   return (
     <Page>
       <Page.Header>
         <Page.Title>Company</Page.Title>
         <Suspense fallback={<SelectorSkeleton title="company" />}>
-          <CompanySelect redirectPath="/company" symbol={symbol} />
+          <CompanySelect
+            companies={companies}
+            redirectPath="/company"
+            ticker={ticker}
+          />
         </Suspense>
       </Page.Header>
       <Page.Content className="flex-col items-center gap-2 overflow-hidden">
-        {!symbol ? (
+        {!company ? (
           <NoCompanySelected />
         ) : (
           <Suspense fallback={<LoadingDetails />}>
-            <CompanyDetails symbol={symbol} />
+            <CompanyDetails company={company} />
           </Suspense>
         )}
       </Page.Content>

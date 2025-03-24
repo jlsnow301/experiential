@@ -1,17 +1,13 @@
 "use server";
 
 import { db } from "@/db";
+import { unstable_cache } from "next/cache";
 import type { Company } from "./types";
 
-type CompanyResponse = Pick<Company, "symbol" | "name">;
-
-export async function getCompanies(): Promise<CompanyResponse[]> {
-  const companies = await db.query.companies.findMany({
-    columns: {
-      symbol: true,
-      name: true,
-    },
-  });
+async function getCompanies(): Promise<Company[]> {
+  const companies = await db.query.companyTable.findMany();
 
   return companies;
 }
+
+export const getCachedCompanies = unstable_cache(getCompanies, ["companies"]);
