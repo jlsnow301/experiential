@@ -6,7 +6,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { getCachedCompanyResponses } from "./getResponses";
+import { getCompanyResponses } from "./getResponses";
 import { NoDataAvailable } from "./no-data";
 import { type Section, sections } from "./sections";
 import { SwotAnalysis } from "./swot-analysis";
@@ -19,7 +19,7 @@ type Props = {
 export async function CompanyDetails(props: Props) {
   const { company } = props;
 
-  const responses = await getCachedCompanyResponses(company.cikStr);
+  const responses = await getCompanyResponses(company.cikStr);
 
   if (!responses.businessImperative) {
     return <NoDataAvailable symbol={company.ticker} />;
