@@ -18,7 +18,7 @@ import { ModeToggle } from "../theme-toggle";
 import { MenuLink } from "./menu-link";
 
 // These links share search params
-const sharing = ["chat", "company"];
+const sharing = ["company", "chat"];
 
 export function AppSidebar() {
   return (
