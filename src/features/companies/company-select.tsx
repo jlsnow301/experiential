@@ -1,21 +1,25 @@
 import { ContextSelect } from "@/components/context-select";
-import { getCompanies } from "./getCompanies";
+import type { Company } from "./types";
 
 type Props = {
+  companies: Company[];
   redirectPath: string;
-  symbol: string;
+  ticker: string;
 };
 
 export async function CompanySelect(props: Props) {
-  const { symbol, redirectPath } = props;
+  const { companies = [], ticker, redirectPath } = props;
 
-  const companies = await getCompanies();
+  const remapped = companies.map((co) => ({
+    name: co.title,
+    symbol: co.ticker,
+  }));
 
   return (
     <ContextSelect
-      currentKey={symbol}
+      currentKey={ticker}
       displayKey
-      items={companies}
+      items={remapped}
       redirectPath={redirectPath}
       title="company"
     />
