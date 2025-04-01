@@ -45,7 +45,8 @@ export function ContextPopover(props: ContextSelectProps & UniqueProps) {
         >
           <span 
             className={cn("overflow-hidden·text-ellipsis·whitespace-nowrap")}
-          >·{/*·ellipsis·added·to·handle·long·names·*/}
+          >
+              {/*·ellipsis·added·to·handle·long·names·*/}
             {currentItem}
           </span>
           <ChevronsUpDown className="opacity-50" />
