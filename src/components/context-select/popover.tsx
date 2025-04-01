@@ -41,8 +41,11 @@ export function ContextPopover(props: ContextSelectProps & UniqueProps) {
             "w-full justify-between hover:bg-white dark:hover:bg-black",
             !currentKey && "text-muted-foreground",
           )}
+          title={currentItem} // Tooltip added to display full name on hover
         >
-          {currentItem}
+          <span className={cn("text-ellipsis overflow-hidden whitespace-nowrap")}> {/* ellipsis added to handle long names */}
+            {currentItem}
+          </span>
           <ChevronsUpDown className="opacity-50" />
         </Button>
       </PopoverTrigger>
