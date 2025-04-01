@@ -43,7 +43,7 @@ export function ContextPopover(props: ContextSelectProps & UniqueProps) {
           )}
           title={currentItem} // Tooltip added to display full name on hover
         >
-          <span className={cn("text-ellipsis overflow-hidden whitespace-nowrap")}> {/* ellipsis added to handle long names */}
+          <span className={cn("overflow-hidden·text-ellipsis·whitespace-nowrap")}>·{/*·ellipsis·added·to·handle·long·names·*/}
             {currentItem}
           </span>
           <ChevronsUpDown className="opacity-50" />
