@@ -2,7 +2,6 @@ import { SelectorSkeleton } from "@/components/context-select/skeleton";
 import { Page } from "@/components/page-container";
 import { ChatInterface } from "@/features/chat/chat-interface";
 import { CompanySelect } from "@/features/companies/company-select";
-import { getCachedCompanies } from "@/features/companies/getCompanies";
 import type { RouteParams } from "@/lib/params";
 import type { Metadata } from "next";
 import { Suspense } from "react";
@@ -19,7 +18,7 @@ type SearchParams = {
 
 export default async function ChatPage(props: RouteParams<SearchParams>) {
   const { searchParams } = props;
-  const companies = await getCachedCompanies();
+
   const symbol = (await searchParams)?.q?.toString() ?? "";
 
   return (
@@ -27,11 +26,7 @@ export default async function ChatPage(props: RouteParams<SearchParams>) {
       <Page.Header>
         <Page.Title>Chat</Page.Title>
         <Suspense fallback={<SelectorSkeleton title="company" />}>
-          <CompanySelect
-            companies={companies}
-            redirectPath="/chat"
-            ticker={symbol}
-          />
+          <CompanySelect redirectPath="/chat" ticker={symbol} />
         </Suspense>
       </Page.Header>
       <Page.Content>

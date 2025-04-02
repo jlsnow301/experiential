@@ -43,9 +43,7 @@ export function ContextPopover(props: ContextSelectProps & UniqueProps) {
           )}
           title={currentItem}
         >
-          <span
-            className="overflow-hidden·text-ellipsis·whitespace-nowrap"
-          >
+          <span className="overflow-hidden·text-ellipsis·whitespace-nowrap">
             {currentItem}
           </span>
           <ChevronsUpDown className="opacity-50" />
