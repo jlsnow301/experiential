@@ -29,7 +29,9 @@ export default async function ChatPage(props: RouteParams<SearchParams>) {
           <CompanySelect redirectPath="/chat" ticker={symbol} />
         </Suspense>
       </Page.Header>
-      <Page.Content />
+      {/* <Page.Content>
+        <ChatInterface company={symbol} />
+      </Page.Content> */}
     </Page>
   );
 }
