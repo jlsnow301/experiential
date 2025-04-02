@@ -11,7 +11,7 @@ export default function RouterPage() {
 
   useEffect(() => {
     if (isLoggedIn) {
-      router.push("/chat");
+      router.push("/company");
     } else {
       router.push("/login");
     }
