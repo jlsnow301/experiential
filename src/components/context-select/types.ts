@@ -1,4 +1,4 @@
-type DropDownItem = {
+export type DropDownItem = {
   name: string;
   symbol: string;
 };
