@@ -120,12 +120,11 @@ export function ChatInterface(props: Props) {
           <Input
             autoComplete="off"
             className="flex-1"
-            disabled
             name="message"
             placeholder="Chat is currently not implemented"
             type="text"
           />
-          <Button type="submit" disabled>
+          <Button type="submit">
             Send
           </Button>
         </form>
