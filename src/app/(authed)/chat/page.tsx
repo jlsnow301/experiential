@@ -30,7 +30,6 @@ export default async function ChatPage(props: RouteParams<SearchParams>) {
         </Suspense>
       </Page.Header>
       <Page.Content>
-        {/* <ChatInterface company={symbol} /> */}
       </Page.Content>
     </Page>
   );
