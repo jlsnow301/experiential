@@ -1,6 +1,5 @@
 import { SelectorSkeleton } from "@/components/context-select/skeleton";
 import { Page } from "@/components/page-container";
-// import { ChatInterface } from "@/features/chat/chat-interface";
 import { CompanySelect } from "@/features/companies/company-select";
 import type { RouteParams } from "@/lib/params";
 import type { Metadata } from "next";
@@ -29,9 +28,6 @@ export default async function ChatPage(props: RouteParams<SearchParams>) {
           <CompanySelect redirectPath="/chat" ticker={symbol} />
         </Suspense>
       </Page.Header>
-      {/* <Page.Content>
-        <ChatInterface company={symbol} />
-      </Page.Content> */}
     </Page>
   );
 }
