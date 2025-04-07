@@ -41,8 +41,11 @@ export function ContextPopover(props: ContextSelectProps & UniqueProps) {
             "w-full justify-between hover:bg-white dark:hover:bg-black",
             !currentKey && "text-muted-foreground",
           )}
+          title={currentItem}
         >
-          {currentItem}
+          <span className="overflow-hidden text-ellipsis whitespace-nowrap">
+            {currentItem}
+          </span>
           <ChevronsUpDown className="opacity-50" />
         </Button>
       </PopoverTrigger>
