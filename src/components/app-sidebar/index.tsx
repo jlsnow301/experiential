@@ -14,9 +14,9 @@ import {
 import { FactoryIcon, LogOutIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import { ModeToggle } from "../theme-toggle";
 import { MenuLink } from "./menu-link";
-import { Suspense } from "react";
 
 // These links share search params
 const sharing = ["company", "chat"];
@@ -47,10 +47,10 @@ export function AppSidebar() {
         <SidebarGroup>
           <SidebarGroupContent>
             <SidebarMenu>
-            <Suspense fallback={null}>
-              {sharing.map((link) => (
-                <MenuLink key={link} pathname={link} />
-              ))}
+              <Suspense fallback={null}>
+                {sharing.map((link) => (
+                  <MenuLink key={link} pathname={link} />
+                ))}
               </Suspense>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
