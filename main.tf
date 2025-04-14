@@ -1,6 +1,11 @@
 provider "azurerm" {
   features {}
+
+  subscription_id = "your_subscription_id"
 }
+
+variable "acr_username" {}
+variable "acr_password" {}
 
 resource "azurerm_resource_group" "rg" {
   name     = "nextjs-azure-rg"
@@ -8,7 +13,7 @@ resource "azurerm_resource_group" "rg" {
 }
 
 resource "azurerm_container_registry" "acr" {
-  name                = "your_username_here"
+  name                = "nextjsacr123"
   resource_group_name = azurerm_resource_group.rg.name
   location            = azurerm_resource_group.rg.location
   sku                 = "Basic"
@@ -37,19 +42,17 @@ resource "azurerm_linux_web_app" "example" {
   site_config {
     application_stack {
       docker_image_name        = "nextjs-app:latest"
-      docker_registry_url      = "https://your_username_here.azurecr.io"
-      docker_registry_username = "your_username_here"
-      docker_registry_password = "your_password_here"
+      docker_registry_url      = "https://${azurerm_container_registry.acr.login_server}"
+      docker_registry_username = var.acr_username
+      docker_registry_password = var.acr_password
     }
   }
 
   app_settings = {
-    "DOCKER_REGISTRY_SERVER_URL"      = "https://${azurerm_container_registry.acr.login_server}"
-    "DOCKER_REGISTRY_SERVER_USERNAME" = "your_username_here"
-    "DOCKER_REGISTRY_SERVER_PASSWORD" = "your_password_here"
-    "WEBSITES_PORT"                   = "3000" # Assuming your Next.js app runs on port 3000
+    "WEBSITES_PORT" = "3000"
   }
 }
+
 
 
 
